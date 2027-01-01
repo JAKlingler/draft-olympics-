@@ -11,8 +11,9 @@ This version is designed to be the **public-facing competition app** for six fri
 - See points by event
 - See all events and their status
 - See competition history
+- Set up a mini golf round and enter mini golf scores from their own phones
 
-They **cannot edit scores** through the app.
+Apart from mini golf, they **cannot edit scores** through the app.
 
 ## What the organizer can do
 
@@ -43,6 +44,7 @@ Never commit the service-role key to GitHub.
 1. Create a GitHub repository.
 2. Upload:
    - app.py
+   - minigolf.py
    - requirements.txt
    - supabase_schema.sql
 3. Create a Supabase project and run `supabase_schema.sql`.
