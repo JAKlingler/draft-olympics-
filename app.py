@@ -4,6 +4,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 import os, hashlib
 
+import minigolf
+
 # -----------------------------
 # Configuration
 # -----------------------------
@@ -316,7 +318,16 @@ if USE_SUPABASE:
 else:
     st.warning("Local mode: results are stored on this device. Connect Supabase before sharing the app.")
 
-tabs = st.tabs(["🏆 Standings", "🎯 Events", "📜 History", "🔐 Organizer"])
+standings_tab, minigolf_tab, *other_tabs = st.tabs(
+    ["🏆 Standings", "⛳ Mini Golf", "🎯 Events", "📜 History", "🔐 Organizer"]
+)
+tabs = [standings_tab, *other_tabs]
+
+# -----------------------------
+# Mini Golf (open to everyone, no password)
+# -----------------------------
+with minigolf_tab:
+    minigolf.render(sb if USE_SUPABASE else None)
 
 # -----------------------------
 # Standings

@@ -39,3 +39,11 @@ where not exists (select 1 from events);
 
 -- The Streamlit server uses the Supabase service-role key.
 -- Public visitors only interact with the Streamlit app, not Supabase directly.
+
+-- Mini golf: one row per score. Optional; without it, mini golf scores are kept
+-- on the Streamlit server and are lost when the app reboots.
+-- After creating it, reboot the app so it starts using the table.
+create table if not exists minigolf (
+  key text primary key,
+  value jsonb not null
+);
